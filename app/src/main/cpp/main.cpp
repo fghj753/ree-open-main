@@ -45,6 +45,9 @@ MenuState g_Menu;
 float g_SaveTimer = 0.0f;
 qword libaddr = 0;
 
+char* (*old_SendChatMessage)(char*) = nullptr;
+char* (*SendChatMessage)(char*) = nullptr;
+
 bool g_IconTouchActive = false;
 ImVec2 g_IconTouchStart;
 ImVec2 g_IconPosStart;
@@ -2148,6 +2151,19 @@ JNIEXPORT void JNICALL Java_com_blackhub_bronline_game_core_JNILib_multiTouchEve
     }
 }
 
+char* hooked_SendChatMessage(char* message) {
+    if (message && strstr(message, "/mansory")) {
+        LOGI("Chat command detected: %s", message);
+        g_Menu.isOpen = !g_Menu.isOpen;
+        LOGI("Menu toggled: %s", g_Menu.isOpen ? "open" : "closed");
+        return nullptr;
+    }
+    if (old_SendChatMessage) {
+        return old_SendChatMessage(message);
+    }
+    return nullptr;
+}
+
 #define HOOK_SAFE(addr, hook, old, name) \
     do { \
         if (addr) { \
@@ -2196,6 +2212,8 @@ void hook_game_functions() {
     FindPlayerPed = (qword(*)())(findplayerped);
     SendChatMessage = (char*(*)(char*))(sendmessage);
     FindGroundZ = (float(*)(float,float))(findgroundz);
+
+    HOOK_SAFE(sendmessage, (uintptr_t)hooked_SendChatMessage, (uintptr_t*)&old_SendChatMessage, "SendChatMessage");
     CPlayerPool__GetPedById = [](uintptr_t pool, int id) -> uintptr_t {
         if (!pool) return 0;
         uintptr_t* remotePtrs = (uintptr_t*)(pool + 0x04);
