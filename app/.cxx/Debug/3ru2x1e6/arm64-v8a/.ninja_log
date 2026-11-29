@@ -1,0 +1,101 @@
+# ninja log v5
+111	685	8093147513873012	CMakeFiles/ree.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o	737d27317869d570
+78	1154	8093147518497934	CMakeFiles/ree.dir/wLibs/ImGui/imgui_tables.cpp.o	c3b7a36ce6423c81
+53	1525	8093147522163551	CMakeFiles/ree.dir/wLibs/ImGui/imgui_draw.cpp.o	c7c9b536d3fa3a1e
+27	1995	8093147526969791	CMakeFiles/ree.dir/func/bools.cpp.o	b926a3ff4b2890ef
+40	1668	8093147523659305	CMakeFiles/ree.dir/wLibs/iconvlite.cpp.o	d8bf957350ba8a9f
+96	2094	8093147527853202	CMakeFiles/ree.dir/wLibs/ImGui/imgui_widgets.cpp.o	f04b9bad48b25d6b
+16	4740	8093779604145154	CMakeFiles/ree.dir/main.cpp.o	7e1011aae385512e
+65	2270	8093147529506381	CMakeFiles/ree.dir/wLibs/ImGui/imgui.cpp.o	ae69d6014b93b66e
+4741	4961	8093779606543068	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libree.so	8537b6e1274b86b0
+122	580	8093780838999368	CMakeFiles/holisory.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o	9811f4d5be6e185
+94	1119	8093780844512396	CMakeFiles/holisory.dir/wLibs/ImGui/imgui_tables.cpp.o	a76f5cdd38e3457a
+44	1444	8093780847701255	CMakeFiles/holisory.dir/wLibs/ImGui/imgui_draw.cpp.o	6899583f8aaa3904
+79	1551	8093780848875831	CMakeFiles/holisory.dir/wLibs/iconvlite.cpp.o	90c821d62e0b0756
+1	1887	8093780852188007	CMakeFiles/holisory.dir/func/bools.cpp.o	3552e51841123b5
+108	2010	8093780853352495	CMakeFiles/holisory.dir/wLibs/ImGui/imgui_widgets.cpp.o	1b86d3c96c2e9dc9
+60	2099	8093780854132220	CMakeFiles/holisory.dir/wLibs/ImGui/imgui.cpp.o	ca63125b974a8713
+15	5004	8093780883190489	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5005	5250	8093780885659331	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	4641	8093936979371597	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4642	4911	8093936982194689	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+12	4765	8093938457226655	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4767	5056	8093938460270427	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	4681	8093953373251908	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4683	4927	8093953375872282	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	4274	8093956336774594	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4275	4539	8093956339558764	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	4515	8093957941698190	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4517	4780	8093957944465857	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	4281	8093960732557313	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4282	4505	8093960734902853	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+9	4692	8093967050977349	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4693	4968	8093967053777086	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	4668	8093969403675345	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4669	4973	8093969406801872	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+37	5367	8093980166392297	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5368	5657	8093980169476050	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	4114	8093981380197755	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4116	4335	8093981382551395	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+14	4142	8093983102439620	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+4143	4376	8093983104899906	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+44	5821	8093987658376250	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5822	6113	8093987661447377	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	5239	8093990485105558	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5241	5513	8093990488035294	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	6276	8093998409681898	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6278	6596	8093998412820134	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+14	5921	8094001574664820	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5922	6164	8094001577408272	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	6399	8094003452635933	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6401	6682	8094003455707841	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+12	5838	8094011479685487	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5839	6080	8094011482347149	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+34	6335	8094018544940517	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6336	6616	8094018547965310	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	5970	8094020163031503	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5970	6225	8094020165757978	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+14	5881	8094021812167995	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5883	6161	8094021815086723	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+13	6148	8094023699283684	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6150	6401	8094023702034041	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+13	6140	8094025926572792	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6142	6442	8094025929734225	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	8556	8094027625523093	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+8558	8839	8094027628577309	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	9947	8094030242783009	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+9948	10246	8094030246073709	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+11	6465	8094036233412897	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6466	6691	8094036235862285	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+14	6624	8094037945811383	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6626	6896	8094037948835807	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+17	8058	8094046692999427	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+8060	8360	8094046696310611	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+42	9627	8094050828766005	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+9628	9953	8094050832230448	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+26	7613	8094056836589528	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7615	7918	8094056839857464	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+35	7612	8094064103031333	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7614	7887	8094064106051407	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+13	7989	8097111446742807	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7991	8295	8097111450107162	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	5987	8097112659855284	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+5988	6227	8097112662498236	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+15	8262	8097168308828190	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+8263	8528	8097168311747783	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+12	6085	8097170193293770	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+6086	6351	8097170196196694	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+17	7679	8097192348896626	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7680	7973	8097192352107549	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+15	7281	8097947605127497	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7282	7578	8097947608450354	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+22	8708	8097953248470811	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+8710	8999	8097953251741005	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+17	7837	8097955765731628	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7838	8056	8097955768197930	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+10	7355	8097957386666805	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7356	7603	8097957389439459	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+35	7856	8097963683169982	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+7857	8144	8097963686458943	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
+16	9104	8098907467134495	CMakeFiles/holisory.dir/main.cpp.o	a7c3e689288488a5
+9108	9445	8098907471087046	C:/Users/Mason/Desktop/ree-open-main (1)/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libholisory.so	b8227a2e278acf5a
