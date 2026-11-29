@@ -5,7 +5,7 @@
     <stroke android:width="2dp" android:color="#FFFFFFFF" />
     <shadow
         android:radius="8dp"
-        android:dx="0"
-        android:dy="4"
-        android:color="#80000000" />
+        android:shadowDx="0"
+        android:shadowDy="4"
+        android:shadowColor="#80000000" />
 </shape>
