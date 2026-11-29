@@ -33,10 +33,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.btn_stop).setOnClickListener(v -> stopServices());
-
-        findViewById(R.id.btn_preview).setOnClickListener(v -> {
-            startActivity(new Intent(this, MenuPreviewActivity.class));
-        });
     }
 
     private boolean checkOverlayPermission() {
