@@ -7,6 +7,9 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
 
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+
 public class MenuPreviewActivity extends Activity {
     private static final String TAG = "MenuPreview";
     private GLSurfaceView glView;
@@ -67,18 +70,18 @@ public class MenuPreviewActivity extends Activity {
 
     private class MenuRenderer implements GLSurfaceView.Renderer {
         @Override
-        public void onSurfaceCreated(android.opengl.EGLConfig config) {
+        public void onSurfaceCreated(GL10 gl, EGLConfig config) {
             Log.i(TAG, "onSurfaceCreated");
         }
 
         @Override
-        public void onSurfaceChanged(android.opengl.GL10 gl, int width, int height) {
+        public void onSurfaceChanged(GL10 gl, int width, int height) {
             Log.i(TAG, "onSurfaceChanged: " + width + "x" + height);
             nativeInit(width, height);
         }
 
         @Override
-        public void onDrawFrame(android.opengl.GL10 gl) {
+        public void onDrawFrame(GL10 gl) {
             nativeRender();
         }
     }

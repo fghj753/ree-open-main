@@ -1,33 +1,117 @@
-AndroidRuntime: FATAL EXCEPTION: main
-AndroidRuntime: Process: com.br.reev3, PID: 5896
-AndroidRuntime: android.app.RemoteServiceException$ForegroundServiceDidNotStartInTimeException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{46f20 u0 com.br.reev3/.InjectorService c:com.br.reev3}
-AndroidRuntime: 	at android.app.ActivityThread.generateForegroundServiceDidNotStartInTimeException(ActivityThread.java:2472)
-AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2440)
-AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(ActivityThread.java:0)
-AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2828)
-AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
-AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
-AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
-AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9318)
-AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:652)
-AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:967)
-AndroidRuntime: Caused by: android.app.StackTrace: Last startServiceCommon() call for this service was made here
-AndroidRuntime: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:2055)
-AndroidRuntime: 	at android.app.ContextImpl.startForegroundService(ContextImpl.java:2009)
-AndroidRuntime: 	at android.content.ContextWrapper.startForegroundService(ContextWrapper.java:860)
-AndroidRuntime: 	at android.content.ContextWrapper.startForegroundService(ContextWrapper.java:860)
-AndroidRuntime: 	at androidx.core.content.a$c.b(SourceFile:1)
-AndroidRuntime: 	at androidx.core.content.a.g(SourceFile:7)
-AndroidRuntime: 	at com.br.reev3.MainActivity.t0(SourceFile:8)
-AndroidRuntime: 	at com.br.reev3.MainActivity.q0(SourceFile:7)
-AndroidRuntime: 	at com.br.reev3.MainActivity.n0(SourceFile:1)
-AndroidRuntime: 	at Q.b.onClick(SourceFile:1)
-AndroidRuntime: 	at android.view.View.performClick(View.java:8090)
-AndroidRuntime: 	at com.google.android.material.button.MaterialButton.performClick(SourceFile:12)
-AndroidRuntime: 	at android.view.View.performClickInternal(View.java:8062)
-AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(View.java:0)
-AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:31742)
-AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
-AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
-AndroidRuntime: 	... 6 more
+Перейти к содержимому
+ree-open-main
+Навигация по репозиторию
+Код
+Проблемы
+Создать Android APK
+Добавить MenuPreviewActivity: автономный просмотрщик меню без внедрения #14
+построить
+failed сейчас in 1m 38s
+2s
+3s
+0s
+12s
+1m 16s
+Run chmod +x gradlew
+Downloading https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+Welcome to Gradle 8.10.2!
+Here are the highlights of this release:
+ - Support for Java 23
+ - Faster configuration cache
+ - Better configuration cache reports
+For more details see https://docs.gradle.org/8.10.2/release-notes.html
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Configure project :app
+Checking the license for package NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 27.0.12077973 accepted.
+Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
+Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27.0.12077973
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:extractProguardFiles
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:configureCMakeDebug[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+/home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MenuPreviewActivity.java:75: error: cannot find symbol
+> Task :app:compileDebugJavaWithJavac
+        public void onSurfaceChanged(android.opengl.GL10 gl, int width, int height) {
+                                                   ^
+  symbol:   class GL10
+  location: package android.opengl
+/home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MenuPreviewActivity.java:81: error: cannot find symbol
+        public void onDrawFrame(android.opengl.GL10 gl) {
+                                              ^
+  symbol:   class GL10
+  location: package android.opengl
+/home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MainActivity.java:37: error: cannot find symbol
+        findViewById(R.id.btn_preview).setOnClickListener(v -> {
+                         ^
+  symbol:   variable btn_preview
+  location: class id
+/home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MenuPreviewActivity.java:68: error: MenuPreviewActivity.MenuRenderer is not abstract and does not override abstract method onSurfaceCreated(GL10,EGLConfig) in Renderer
+    private class MenuRenderer implements GLSurfaceView.Renderer {
+            ^
+/home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MenuPreviewActivity.java:69: error: method does not override or implement a method from a supertype
+        @Override
+        ^
+Note: /home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :app:compileDebugJavaWithJavac FAILED
+5 errors
+19 actionable tasks: 19 executed
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':app:compileDebugJavaWithJavac'.
+> Compilation failed; see the compiler error output for details.
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+BUILD FAILED in 1m 14s
+Error: Process completed with exit code 1.
+0s
+0s
+Post job cleanup.
+(node:3108) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+0s
+Post job cleanup.
+/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/059c508a-20c4-4c96-8a3a-a31ca1138e05' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+/usr/bin/git config --global --add safe.directory /home/runner/work/ree-open-main/ree-open-main
+/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+0s
+
