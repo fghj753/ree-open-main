@@ -2156,7 +2156,7 @@ void hook_game_functions() {
     uintptr_t global_playerpool = libaddr + 0x021C5030;
 
     AddChatMessage = (void(*)(char*,...))(addchatmessage);
-    FindPlayerPed = (uintptr_t(*)())(findplayerped);
+    FindPlayerPed = (qword(*)())(findplayerped);
     SendChatMessage = (char*(*)(char*))(sendmessage);
     FindGroundZ = (float(*)(float,float))(findgroundz);
     CPlayerPool__GetPedById = [](uintptr_t pool, int id) -> uintptr_t {
