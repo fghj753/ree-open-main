@@ -2238,4 +2238,72 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* reserved) {
     LOGI("JNI_OnLoad done");
     return JNI_VERSION_1_6;
 }
+
+JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeInit(JNIEnv* env, jclass cls, jint width, jint height) {
+    LOGI("Preview nativeInit: %dx%d", width, height);
+    glWidth = width;
+    glHeight = height;
+    
+    if (!is_setup) {
+        ImGui::CreateContext();
+        ImGui::GetStyle().ScrollbarSize = 20.0f;
+        ImGui::GetStyle().ScrollbarRounding = 10.0f;
+        ImGui::GetStyle().Colors[ImGuiCol_ScrollbarBg] = ImVec4(0.1f, 0.1f, 0.1f, 1.0f);
+        ImGui::GetStyle().Colors[ImGuiCol_ScrollbarGrab] = ImVec4(0.0f, 0.6f, 1.0f, 1.0f);
+        ImGui::GetStyle().Colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(0.2f, 0.7f, 1.0f, 1.0f);
+        ImGui::GetStyle().Colors[ImGuiCol_ScrollbarGrabActive] = ImVec4(0.3f, 0.8f, 1.0f, 1.0f);
+        ImGuiIO& io = ImGui::GetIO();
+        io.IniFilename = nullptr;
+        io.DisplaySize = ImVec2((float)glWidth, (float)glHeight);
+        io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
+
+        ImFontConfig cfg;
+        cfg.SizePixels = 33.0f;
+        io.Fonts->AddFontFromFileTTF("/system/fonts/Roboto-Regular.ttf", 33.0f, &cfg, io.Fonts->GetGlyphRangesCyrillic());
+
+        ImFontConfig iconCfg;
+        iconCfg.MergeMode = true;
+        iconCfg.PixelSnapH = true;
+        static const ImWchar icon_ranges[] = {0xE000, 0xF8FF, 0};
+        io.Fonts->AddFontFromMemoryTTF(material_icons_ttf, material_icons_ttf_size, 33.0f, &iconCfg, icon_ranges);
+
+        ImGui_ImplOpenGL3_Init("#version 100");
+        is_setup = true;
+    }
+    g_Menu.isOpen = true;
+    g_Menu.menuPos = ImVec2(glWidth * 0.5f - 700.0f, glHeight * 0.5f - 425.0f);
+}
+
+JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeRender(JNIEnv* env, jclass cls) {
+    if (glWidth <= 1 || glHeight <= 1) return;
+    
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGuiIO& io = ImGui::GetIO();
+    io.DisplaySize = ImVec2((float)glWidth, (float)glHeight);
+    io.DeltaTime = 1.0f / 60.0f;
+    ImGui::NewFrame();
+
+    if (g_Menu.isOpen) {
+        RenderMenu();
+    }
+
+    ImGui::Render();
+    glViewport(0, 0, glWidth, glHeight);
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeTouch(JNIEnv* env, jclass cls, jint action, jfloat x, jfloat y) {
+    ImGuiIO& io = ImGui::GetIO();
+    io.MousePos = ImVec2(x, y);
+    
+    switch (action) {
+        case 0: io.MouseDown[0] = true; break;
+        case 2: break;
+        case 1: io.MouseDown[0] = false; break;
+    }
+}
+
+JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeSetMenuOpen(JNIEnv* env, jclass cls, jboolean open) {
+    g_Menu.isOpen = open;
+}
 }

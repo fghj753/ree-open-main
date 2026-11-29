@@ -26,6 +26,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".MenuPreviewActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ReeV3.NoActionBar"
+            android:screenOrientation="landscape" />
+
         <service
             android:name=".InjectorService"
             android:exported="false"
