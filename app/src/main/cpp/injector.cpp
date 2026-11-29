@@ -13,10 +13,19 @@
 #include <link.h>
 #include <sys/uio.h>
 #include <elf.h>
+#include <errno.h>
+#include <asm/ptrace.h>
 
 #define LOG_TAG "MansoryInjector"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+
+struct user_pt_regs {
+    uint64_t regs[31];
+    uint64_t sp;
+    uint64_t pc;
+    uint64_t pstate;
+};
 
 static pid_t find_pid(const char* package_name) {
     DIR* dir = opendir("/proc");
@@ -84,26 +93,20 @@ static uintptr_t get_remote_addr(pid_t pid, const char* local_lib, const char* r
     return remote_base + (local_sym - local_base);
 }
 
-static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-    memset(regs, 0, sizeof(struct pt_regs));
-    regs->regs[0] = params[0];
-    regs->regs[1] = params[1];
-    regs->regs[2] = params[2];
-    regs->regs[3] = params[3];
-    regs->regs[4] = params[4];
-    regs->regs[5] = params[5];
-    regs->regs[6] = params[6];
-    regs->regs[7] = params[7];
+static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct user_pt_regs* regs) {
+    memset(regs, 0, sizeof(struct user_pt_regs));
+    for (int i = 0; i < num_params && i < 8; i++) {
+        regs->regs[i] = params[i];
+    }
     regs->pc = addr;
-    regs->cpsr &= ~1;
 
     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
-        LOGE("PTRACE_SETREGS failed");
+        LOGE("PTRACE_SETREGS failed: %s", strerror(errno));
         return -1;
     }
 
     if (ptrace(PTRACE_CONT, pid, nullptr, nullptr) < 0) {
-        LOGE("PTRACE_CONT failed");
+        LOGE("PTRACE_CONT failed: %s", strerror(errno));
         return -1;
     }
 
@@ -117,7 +120,7 @@ static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, 
 }
 
 static int ptrace_call_wrapper(pid_t pid, const char* func_name, const char* lib_path, long* params, int num_params) {
-    struct pt_regs regs, original_regs;
+    struct user_pt_regs regs, original_regs;
     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
 
     uintptr_t dlopen_addr = get_remote_addr(pid, "/system/lib64/libdl.so", "libdl.so");
