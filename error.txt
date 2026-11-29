@@ -1,169 +1,33 @@
-Перейти к содержимому
-ree-open-main
-Навигация по репозиторию
-Код
-Проблемы
-Создать Android APK
-Исправить injector.cpp для ARM64: использовать структуру user_pt_regs, включить errno.h,… #11
-построить
-failed сейчас in 1m 38s
-1s
-1s
-1s
-13s
-1m 19s
-Run chmod +x gradlew
-Downloading https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
-Welcome to Gradle 8.10.2!
-Here are the highlights of this release:
- - Support for Java 23
- - Faster configuration cache
- - Better configuration cache reports
-For more details see https://docs.gradle.org/8.10.2/release-notes.html
-Starting a Gradle Daemon (subsequent builds will be faster)
-> Configure project :app
-Checking the license for package NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/licenses
-License for package NDK (Side by side) 27.0.12077973 accepted.
-Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
-"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
-Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27.0.12077973
-"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
-"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:generateDebugResValues
-> Task :app:dataBindingMergeDependencyArtifactsDebug
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :app:mergeDebugResources
-> Task :app:javaPreCompileDebug
-> Task :app:parseDebugLocalResources
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:dataBindingGenBaseClassesDebug
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
-> Task :app:extractProguardFiles
-> Task :app:configureCMakeDebug[arm64-v8a]
-Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
-License for package CMake 3.22.1 accepted.
-Preparing "Install CMake 3.22.1 v.3.22.1".
-"Install CMake 3.22.1 v.3.22.1" ready.
-Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
-"Install CMake 3.22.1 v.3.22.1" complete.
-"Install CMake 3.22.1 v.3.22.1" finished.
-> Task :app:processDebugManifestForPackage
-> Task :app:processDebugResources
-> Task :app:buildCMakeDebug[arm64-v8a]
-C/C++: ninja: Entering directory `/home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a'
-C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dinjector_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/injector.dir/injector.cpp.o -MF CMakeFiles/injector.dir/injector.cpp.o.d -o CMakeFiles/injector.dir/injector.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:23:8: error: redefinition of 'user_pt_regs'
-C/C++:    23 | struct user_pt_regs {
-C/C++:       |        ^
-C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android/asm/ptrace.h:49:8: note: previous definition is here
-C/C++:    49 | struct user_pt_regs {
-C/C++:       |        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:103:16: error: use of undeclared identifier 'PTRACE_SETREGS'
-C/C++:   103 |     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
-C/C++:       |                ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:116:16: error: use of undeclared identifier 'PTRACE_GETREGS'
-C/C++:   116 |         ptrace(PTRACE_GETREGS, pid, nullptr, regs);
-C/C++:       |                ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:124:12: error: use of undeclared identifier 'PTRACE_GETREGS'
-C/C++:   124 |     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
-C/C++:       |            ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:151:12: error: use of undeclared identifier 'PTRACE_SETREGS'
-C/C++:   151 |     ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
-C/C++:       |            ^
-C/C++: 5 errors generated.
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:4:9: warning: #pragma once in main file [-Wpragma-once-outside-header]
-C/C++:     4 | #pragma once
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:5:17: warning: using directive refers to implicitly-defined namespace 'std'
-C/C++:     5 | using namespace std;
-C/C++:       |                 ^
-C/C++: 2 warnings generated.
-> Task :app:buildCMakeDebug[arm64-v8a] FAILED
-19 actionable tasks: 19 executed
-FAILURE: Build failed with an exception.
-* What went wrong:
-Execution failed for task ':app:buildCMakeDebug[arm64-v8a]'.
-> com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a'
-  [1/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_tables.cpp.o
-  [2/11] Building CXX object CMakeFiles/holisory.dir/wLibs/iconvlite.cpp.o
-  [3/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_draw.cpp.o
-  [4/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o
-  [5/11] Building CXX object CMakeFiles/injector.dir/injector.cpp.o
-  FAILED: CMakeFiles/injector.dir/injector.cpp.o 
-  /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dinjector_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/injector.dir/injector.cpp.o -MF CMakeFiles/injector.dir/injector.cpp.o.d -o CMakeFiles/injector.dir/injector.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:23:8: error: redefinition of 'user_pt_regs'
-     23 | struct user_pt_regs {
-        |        ^
-  /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android/asm/ptrace.h:49:8: note: previous definition is here
-     49 | struct user_pt_regs {
-        |        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:103:16: error: use of undeclared identifier 'PTRACE_SETREGS'
-    103 |     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
-        |                ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:116:16: error: use of undeclared identifier 'PTRACE_GETREGS'
-    116 |         ptrace(PTRACE_GETREGS, pid, nullptr, regs);
-        |                ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:124:12: error: use of undeclared identifier 'PTRACE_GETREGS'
-    124 |     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
-        |            ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:151:12: error: use of undeclared identifier 'PTRACE_SETREGS'
-    151 |     ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
-        |            ^
-  5 errors generated.
-  [6/11] Building CXX object CMakeFiles/holisory.dir/func/bools.cpp.o
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:4:9: warning: #pragma once in main file [-Wpragma-once-outside-header]
-      4 | #pragma once
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:5:17: warning: using directive refers to implicitly-defined namespace 'std'
-      5 | using namespace std;
-        |                 ^
-  2 warnings generated.
-  [7/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui.cpp.o
-  [8/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_widgets.cpp.o
-  [9/11] Building CXX object CMakeFiles/holisory.dir/main.cpp.o
-  ninja: build stopped: subcommand failed.
-  
-  C++ build system [build] failed while executing:
-      /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
-        -C \
-        /home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a \
-        holisory \
-        injector
-    from /home/runner/work/ree-open-main/ree-open-main/app
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-BUILD FAILED in 1m 18s
-Error: Process completed with exit code 1.
-0s
-0s
-Post job cleanup.
-(node:3014) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-(Use `node --trace-deprecation ...` to show where the warning was created)
-0s
-Post job cleanup.
-/usr/bin/git version
-git version 2.56.1
-Temporarily overriding HOME='/home/runner/work/_temp/f8092aff-3cc2-4749-9abb-d1ae9cfdd047' before making global git config changes
-Adding repository directory to the temporary git global config as a safe directory
-/usr/bin/git config --global --add safe.directory /home/runner/work/ree-open-main/ree-open-main
-/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-http.https://github.com/.extraheader
-/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-0s
-
+AndroidRuntime: FATAL EXCEPTION: main
+AndroidRuntime: Process: com.br.reev3, PID: 5896
+AndroidRuntime: android.app.RemoteServiceException$ForegroundServiceDidNotStartInTimeException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{46f20 u0 com.br.reev3/.InjectorService c:com.br.reev3}
+AndroidRuntime: 	at android.app.ActivityThread.generateForegroundServiceDidNotStartInTimeException(ActivityThread.java:2472)
+AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2440)
+AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(ActivityThread.java:0)
+AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2828)
+AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9318)
+AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:652)
+AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:967)
+AndroidRuntime: Caused by: android.app.StackTrace: Last startServiceCommon() call for this service was made here
+AndroidRuntime: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:2055)
+AndroidRuntime: 	at android.app.ContextImpl.startForegroundService(ContextImpl.java:2009)
+AndroidRuntime: 	at android.content.ContextWrapper.startForegroundService(ContextWrapper.java:860)
+AndroidRuntime: 	at android.content.ContextWrapper.startForegroundService(ContextWrapper.java:860)
+AndroidRuntime: 	at androidx.core.content.a$c.b(SourceFile:1)
+AndroidRuntime: 	at androidx.core.content.a.g(SourceFile:7)
+AndroidRuntime: 	at com.br.reev3.MainActivity.t0(SourceFile:8)
+AndroidRuntime: 	at com.br.reev3.MainActivity.q0(SourceFile:7)
+AndroidRuntime: 	at com.br.reev3.MainActivity.n0(SourceFile:1)
+AndroidRuntime: 	at Q.b.onClick(SourceFile:1)
+AndroidRuntime: 	at android.view.View.performClick(View.java:8090)
+AndroidRuntime: 	at com.google.android.material.button.MaterialButton.performClick(SourceFile:12)
+AndroidRuntime: 	at android.view.View.performClickInternal(View.java:8062)
+AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(View.java:0)
+AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:31742)
+AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
+AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+AndroidRuntime: 	... 6 more

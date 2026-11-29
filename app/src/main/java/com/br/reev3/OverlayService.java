@@ -1,8 +1,12 @@
 package com.br.reev3;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
 import android.graphics.PixelFormat;
+import android.os.Build;
 import android.os.IBinder;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -12,8 +16,13 @@ import android.view.WindowManager;
 import android.widget.ImageView;
 import android.util.Log;
 
+import androidx.core.app.NotificationCompat;
+
 public class OverlayService extends Service {
     private static final String TAG = "MansoryOverlay";
+    private static final String CHANNEL_ID = "overlay_channel";
+    private static final int NOTIFICATION_ID = 2;
+
     private WindowManager windowManager;
     private View overlayView;
     private ImageView floatingButton;
@@ -21,14 +30,33 @@ public class OverlayService extends Service {
     private float initialTouchX, initialTouchY;
 
     @Override
-    public IBinder onBind(Intent intent) {
-        return null;
+    public void onCreate() {
+        super.onCreate();
+        createNotificationChannel();
+        Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setContentTitle("Mansory Overlay")
+                .setContentText("Floating button active")
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setOngoing(true)
+                .build();
+        startForeground(NOTIFICATION_ID, notification);
+        createOverlay();
+    }
+
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID, "Overlay Service", NotificationManager.IMPORTANCE_LOW);
+            channel.setDescription("Floating button overlay");
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            manager.createNotificationChannel(channel);
+        }
     }
 
     @Override
-    public void onCreate() {
-        super.onCreate();
-        createOverlay();
+    public IBinder onBind(Intent intent) {
+        return null;
     }
 
     private void createOverlay() {
@@ -79,8 +107,13 @@ public class OverlayService extends Service {
 
     private void onFloatingButtonClick() {
         Log.i(TAG, "Floating button clicked - menu toggle");
-        Intent intent = new Intent("com.br.reev3.TOGGLE_MENU");
-        sendBroadcast(intent);
+        try {
+            java.io.FileWriter fw = new java.io.FileWriter("/data/local/tmp/mansory_toggle");
+            fw.write("1");
+            fw.close();
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to write toggle file", e);
+        }
     }
 
     @Override

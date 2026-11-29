@@ -10,6 +10,7 @@
 #include <jni.h>
 #include <pthread.h>
 #include <cstring>
+#include <fstream>
 #include "main.h"
 #include "MenuConfig.h"
 #include "GuiUtils.h"
@@ -47,6 +48,27 @@ qword libaddr = 0;
 bool g_IconTouchActive = false;
 ImVec2 g_IconTouchStart;
 ImVec2 g_IconPosStart;
+
+static bool g_MenuToggleRequested = false;
+static long g_LastToggleCheck = 0;
+
+static void CheckMenuToggle() {
+    long now = time(nullptr);
+    if (now - g_LastToggleCheck < 1) return;
+    g_LastToggleCheck = now;
+
+    std::ifstream f("/data/local/tmp/mansory_toggle");
+    if (f.good()) {
+        int val = 0;
+        f >> val;
+        if (val == 1) {
+            g_Menu.isOpen = !g_Menu.isOpen;
+            LOGI("Menu toggled via file: %s", g_Menu.isOpen ? "open" : "closed");
+            std::ofstream out("/data/local/tmp/mansory_toggle");
+            out << "0";
+        }
+    }
+}
 
 void (*old_Java_multiTouchEvent)(JNIEnv*, jclass, int, int, int, int, int, int, int, int) = nullptr;
 
@@ -1175,6 +1197,8 @@ JNIEXPORT void JNICALL Java_com_blackhub_bronline_game_core_JNILib_RenderFrame(J
     io.DisplaySize = ImVec2((float)glWidth, (float)glHeight);
     io.DeltaTime = 1.0f / 60.0f;
     ImGui::NewFrame();
+
+    CheckMenuToggle();
 
     if (showTimeEnabled) {
         time_t now = time(0);
