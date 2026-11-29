@@ -20,12 +20,15 @@
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
-struct user_pt_regs {
-    uint64_t regs[31];
-    uint64_t sp;
-    uint64_t pc;
-    uint64_t pstate;
-};
+#ifndef PTRACE_GETREGSET
+#define PTRACE_GETREGSET 0x4204
+#endif
+#ifndef PTRACE_SETREGSET
+#define PTRACE_SETREGSET 0x4205
+#endif
+#ifndef NT_PRSTATUS
+#define NT_PRSTATUS 1
+#endif
 
 static pid_t find_pid(const char* package_name) {
     DIR* dir = opendir("/proc");
@@ -100,8 +103,9 @@ static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, 
     }
     regs->pc = addr;
 
-    if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
-        LOGE("PTRACE_SETREGS failed: %s", strerror(errno));
+    struct iovec iov = { regs, sizeof(struct user_pt_regs) };
+    if (ptrace(PTRACE_SETREGSET, pid, (void*)NT_PRSTATUS, &iov) < 0) {
+        LOGE("PTRACE_SETREGSET failed: %s", strerror(errno));
         return -1;
     }
 
@@ -113,7 +117,7 @@ static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, 
     int status;
     waitpid(pid, &status, WUNTRACED);
     if (WIFSTOPPED(status) && WSTOPSIG(status) == SIGTRAP) {
-        ptrace(PTRACE_GETREGS, pid, nullptr, regs);
+        ptrace(PTRACE_GETREGSET, pid, (void*)NT_PRSTATUS, &iov);
         return 0;
     }
     return -1;
@@ -121,7 +125,8 @@ static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, 
 
 static int ptrace_call_wrapper(pid_t pid, const char* func_name, const char* lib_path, long* params, int num_params) {
     struct user_pt_regs regs, original_regs;
-    ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
+    struct iovec iov = { &original_regs, sizeof(struct user_pt_regs) };
+    ptrace(PTRACE_GETREGSET, pid, (void*)NT_PRSTATUS, &iov);
 
     uintptr_t dlopen_addr = get_remote_addr(pid, "/system/lib64/libdl.so", "libdl.so");
     if (!dlopen_addr) {
@@ -148,7 +153,9 @@ static int ptrace_call_wrapper(pid_t pid, const char* func_name, const char* lib
     params[1] = RTLD_NOW;
 
     int ret = ptrace_call(pid, dlopen_addr, params, 2, &regs);
-    ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
+    
+    iov.iov_base = &original_regs;
+    ptrace(PTRACE_SETREGSET, pid, (void*)NT_PRSTATUS, &iov);
     return ret;
 }
 

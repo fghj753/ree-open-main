@@ -3,15 +3,18 @@ ree-open-main
 Навигация по репозиторию
 Код
 Проблемы
-Build Android APK
-Build Android APK #10
+Создать Android APK
+Исправить injector.cpp для ARM64: использовать структуру user_pt_regs, включить errno.h,… #11
 построить
-failed сейчас in 1m 27s
+failed сейчас in 1m 38s
 1s
 1s
 1s
-9s
-1m 13s
+13s
+1m 19s
+Run chmod +x gradlew
+Downloading https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
 Welcome to Gradle 8.10.2!
 Here are the highlights of this release:
  - Support for Java 23
@@ -29,17 +32,17 @@ Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27
 "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
-> Task :app:dataBindingMergeDependencyArtifactsDebug
 > Task :app:generateDebugResValues
+> Task :app:dataBindingMergeDependencyArtifactsDebug
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:javaPreCompileDebug
 > Task :app:mergeDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
 > Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
-> Task :app:parseDebugLocalResources
-> Task :app:createDebugCompatibleScreenManifests
 > Task :app:dataBindingGenBaseClassesDebug
+> Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
@@ -52,8 +55,30 @@ Preparing "Install CMake 3.22.1 v.3.22.1".
 Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
 > Task :app:buildCMakeDebug[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a'
+C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dinjector_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/injector.dir/injector.cpp.o -MF CMakeFiles/injector.dir/injector.cpp.o.d -o CMakeFiles/injector.dir/injector.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:23:8: error: redefinition of 'user_pt_regs'
+C/C++:    23 | struct user_pt_regs {
+C/C++:       |        ^
+C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android/asm/ptrace.h:49:8: note: previous definition is here
+C/C++:    49 | struct user_pt_regs {
+C/C++:       |        ^
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:103:16: error: use of undeclared identifier 'PTRACE_SETREGS'
+C/C++:   103 |     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
+C/C++:       |                ^
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:116:16: error: use of undeclared identifier 'PTRACE_GETREGS'
+C/C++:   116 |         ptrace(PTRACE_GETREGS, pid, nullptr, regs);
+C/C++:       |                ^
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:124:12: error: use of undeclared identifier 'PTRACE_GETREGS'
+C/C++:   124 |     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
+C/C++:       |            ^
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:151:12: error: use of undeclared identifier 'PTRACE_SETREGS'
+C/C++:   151 |     ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
+C/C++:       |            ^
+C/C++: 5 errors generated.
 C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:4:9: warning: #pragma once in main file [-Wpragma-once-outside-header]
 C/C++:     4 | #pragma once
 C/C++:       |         ^
@@ -61,217 +86,46 @@ C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools
 C/C++:     5 | using namespace std;
 C/C++:       |                 ^
 C/C++: 2 warnings generated.
-C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dinjector_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/injector.dir/injector.cpp.o -MF CMakeFiles/injector.dir/injector.cpp.o.d -o CMakeFiles/injector.dir/injector.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:88:21: error: invalid application of 'sizeof' to an incomplete type 'struct pt_regs'
-C/C++:    88 |     memset(regs, 0, sizeof(struct pt_regs));
-C/C++:       |                     ^     ~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:89:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    89 |     regs->regs[0] = params[0];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:90:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    90 |     regs->regs[1] = params[1];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:91:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    91 |     regs->regs[2] = params[2];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:92:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    92 |     regs->regs[3] = params[3];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:93:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    93 |     regs->regs[4] = params[4];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:94:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    94 |     regs->regs[5] = params[5];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:95:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    95 |     regs->regs[6] = params[6];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:96:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    96 |     regs->regs[7] = params[7];
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:97:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    97 |     regs->pc = addr;
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:98:9: error: member access into incomplete type 'struct pt_regs'
-C/C++:    98 |     regs->cpsr &= ~1;
-C/C++:       |         ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:100:16: error: use of undeclared identifier 'PTRACE_SETREGS'
-C/C++:   100 |     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
-C/C++:       |                ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:113:16: error: use of undeclared identifier 'PTRACE_GETREGS'
-C/C++:   113 |         ptrace(PTRACE_GETREGS, pid, nullptr, regs);
-C/C++:       |                ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:120:20: error: variable has incomplete type 'struct pt_regs'
-C/C++:   120 |     struct pt_regs regs, original_regs;
-C/C++:       |                    ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:120:26: error: variable has incomplete type 'struct pt_regs'
-C/C++:   120 |     struct pt_regs regs, original_regs;
-C/C++:       |                          ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-C/C++:    87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-C/C++:       |                                                                                        ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:121:12: error: use of undeclared identifier 'PTRACE_GETREGS'
-C/C++:   121 |     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
-C/C++:       |            ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:148:12: error: use of undeclared identifier 'PTRACE_SETREGS'
-C/C++:   148 |     ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
-C/C++:       |            ^
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:169:51: error: use of undeclared identifier 'errno'
-C/C++:   169 |         LOGE("PTRACE_ATTACH failed: %s", strerror(errno));
-C/C++:       |                                                   ^
-C/C++: 18 errors generated.
-FAILURE: Build failed with an exception.
 > Task :app:buildCMakeDebug[arm64-v8a] FAILED
+19 actionable tasks: 19 executed
+FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':app:buildCMakeDebug[arm64-v8a]'.
 > com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a'
-  [1/11] Building CXX object CMakeFiles/holisory.dir/func/bools.cpp.o
+  [1/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_tables.cpp.o
+  [2/11] Building CXX object CMakeFiles/holisory.dir/wLibs/iconvlite.cpp.o
+  [3/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_draw.cpp.o
+  [4/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o
+  [5/11] Building CXX object CMakeFiles/injector.dir/injector.cpp.o
+  FAILED: CMakeFiles/injector.dir/injector.cpp.o 
+  /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dinjector_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/injector.dir/injector.cpp.o -MF CMakeFiles/injector.dir/injector.cpp.o.d -o CMakeFiles/injector.dir/injector.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:23:8: error: redefinition of 'user_pt_regs'
+     23 | struct user_pt_regs {
+        |        ^
+  /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android/asm/ptrace.h:49:8: note: previous definition is here
+     49 | struct user_pt_regs {
+        |        ^
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:103:16: error: use of undeclared identifier 'PTRACE_SETREGS'
+    103 |     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
+        |                ^
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:116:16: error: use of undeclared identifier 'PTRACE_GETREGS'
+    116 |         ptrace(PTRACE_GETREGS, pid, nullptr, regs);
+        |                ^
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:124:12: error: use of undeclared identifier 'PTRACE_GETREGS'
+    124 |     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
+        |            ^
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:151:12: error: use of undeclared identifier 'PTRACE_SETREGS'
+    151 |     ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
+        |            ^
+  5 errors generated.
+  [6/11] Building CXX object CMakeFiles/holisory.dir/func/bools.cpp.o
   /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:4:9: warning: #pragma once in main file [-Wpragma-once-outside-header]
-> Task :app:processDebugManifestForPackage
       4 | #pragma once
         |         ^
   /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:5:17: warning: using directive refers to implicitly-defined namespace 'std'
       5 | using namespace std;
         |                 ^
   2 warnings generated.
-  [2/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_tables.cpp.o
-  [3/11] Building CXX object CMakeFiles/holisory.dir/wLibs/iconvlite.cpp.o
-  [4/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o
-  [5/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_draw.cpp.o
-  [6/11] Building CXX object CMakeFiles/injector.dir/injector.cpp.o
-  FAILED: CMakeFiles/injector.dir/injector.cpp.o 
-  /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dinjector_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/injector.dir/injector.cpp.o -MF CMakeFiles/injector.dir/injector.cpp.o.d -o CMakeFiles/injector.dir/injector.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:88:21: error: invalid application of 'sizeof' to an incomplete type 'struct pt_regs'
-     88 |     memset(regs, 0, sizeof(struct pt_regs));
-        |                     ^     ~~~~~~~~~~~~~~~~
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:89:9: error: member access into incomplete type 'struct pt_regs'
-     89 |     regs->regs[0] = params[0];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:90:9: error: member access into incomplete type 'struct pt_regs'
-     90 |     regs->regs[1] = params[1];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:91:9: error: member access into incomplete type 'struct pt_regs'
-     91 |     regs->regs[2] = params[2];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:92:9: error: member access into incomplete type 'struct pt_regs'
-     92 |     regs->regs[3] = params[3];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:93:9: error: member access into incomplete type 'struct pt_regs'
-     93 |     regs->regs[4] = params[4];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:94:9: error: member access into incomplete type 'struct pt_regs'
-     94 |     regs->regs[5] = params[5];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:95:9: error: member access into incomplete type 'struct pt_regs'
-     95 |     regs->regs[6] = params[6];
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:96:9: error: member access into incomplete type 'struct pt_regs'
-     96 |     regs->regs[7] = params[7];
-        |         ^
-18 actionable tasks: 18 executed
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:97:9: error: member access into incomplete type 'struct pt_regs'
-     97 |     regs->pc = addr;
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:98:9: error: member access into incomplete type 'struct pt_regs'
-     98 |     regs->cpsr &= ~1;
-        |         ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:100:16: error: use of undeclared identifier 'PTRACE_SETREGS'
-    100 |     if (ptrace(PTRACE_SETREGS, pid, nullptr, regs) < 0) {
-        |                ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:113:16: error: use of undeclared identifier 'PTRACE_GETREGS'
-    113 |         ptrace(PTRACE_GETREGS, pid, nullptr, regs);
-        |                ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:120:20: error: variable has incomplete type 'struct pt_regs'
-    120 |     struct pt_regs regs, original_regs;
-        |                    ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:120:26: error: variable has incomplete type 'struct pt_regs'
-    120 |     struct pt_regs regs, original_regs;
-        |                          ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:87:88: note: forward declaration of 'pt_regs'
-     87 | static int ptrace_call(pid_t pid, uintptr_t addr, long* params, int num_params, struct pt_regs* regs) {
-        |                                                                                        ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:121:12: error: use of undeclared identifier 'PTRACE_GETREGS'
-    121 |     ptrace(PTRACE_GETREGS, pid, nullptr, &original_regs);
-        |            ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:148:12: error: use of undeclared identifier 'PTRACE_SETREGS'
-    148 |     ptrace(PTRACE_SETREGS, pid, nullptr, &original_regs);
-        |            ^
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/injector.cpp:169:51: error: use of undeclared identifier 'errno'
-    169 |         LOGE("PTRACE_ATTACH failed: %s", strerror(errno));
-        |                                                   ^
-  18 errors generated.
   [7/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui.cpp.o
   [8/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_widgets.cpp.o
   [9/11] Building CXX object CMakeFiles/holisory.dir/main.cpp.o
@@ -289,18 +143,18 @@ Execution failed for task ':app:buildCMakeDebug[arm64-v8a]'.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
-BUILD FAILED in 1m 12s
+BUILD FAILED in 1m 18s
 Error: Process completed with exit code 1.
 0s
 0s
 Post job cleanup.
-(node:2990) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:3014) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 0s
 Post job cleanup.
 /usr/bin/git version
 git version 2.56.1
-Temporarily overriding HOME='/home/runner/work/_temp/ea82aa68-e091-40f3-a7c0-5d8419369950' before making global git config changes
+Temporarily overriding HOME='/home/runner/work/_temp/f8092aff-3cc2-4749-9abb-d1ae9cfdd047' before making global git config changes
 Adding repository directory to the temporary git global config as a safe directory
 /usr/bin/git config --global --add safe.directory /home/runner/work/ree-open-main/ree-open-main
 /usr/bin/git config --local --name-only --get-regexp core\.sshCommand
