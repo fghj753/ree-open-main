@@ -2274,6 +2274,108 @@ JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeInit(JNIEnv* 
     g_Menu.menuPos = ImVec2(glWidth * 0.5f - 700.0f, glHeight * 0.5f - 425.0f);
 }
 
+static void RenderMenu(int width, int height, ImGuiIO& io) {
+    float menuW = 1400.0f;
+    float menuH = 850.0f;
+    float imageWidth = 420.0f;
+    float imageHeight = 260.0f;
+    float padding = 10.0f;
+    float topBarHeight = 10.0f;
+
+    ImGui::SetNextWindowPos(g_Menu.menuPos, ImGuiCond_Always);
+    ImGui::SetNextWindowSize(ImVec2(menuW, menuH), ImGuiCond_Always);
+
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.07f, 0.07f, 0.07f, 0.88f));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 3.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 10.0f);
+
+    ImGui::Begin("RiiZee Preview", nullptr,
+                 ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoDecoration);
+
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ImVec2 pos = ImGui::GetWindowPos();
+
+    static float topBarTime = 0.0f;
+    static int currentColorIndex = 0;
+    static int nextColorIndex = 1;
+    const ImColor topBarColors[] = {
+        ImColor(0, 150, 255, 255),
+        ImColor(255, 0, 150, 255),
+        ImColor(0, 255, 150, 255),
+        ImColor(255, 150, 0, 255)
+    };
+    const int colorCount = 4;
+
+    topBarTime += io.DeltaTime;
+    if (topBarTime >= 2.0f) {
+        topBarTime = 0.0f;
+        currentColorIndex = nextColorIndex;
+        nextColorIndex = (nextColorIndex + 1) % colorCount;
+    }
+    float t = topBarTime / 2.0f;
+    ImColor from = topBarColors[currentColorIndex];
+    ImColor to = topBarColors[nextColorIndex];
+    ImU32 animColor = IM_COL32(
+        (int)((from.Value.x * (1-t) + to.Value.x * t) * 255),
+        (int)((from.Value.y * (1-t) + to.Value.y * t) * 255),
+        (int)((from.Value.z * (1-t) + to.Value.z * t) * 255), 255);
+    dl->AddRectFilled(ImVec2(pos.x, pos.y), ImVec2(pos.x + menuW, pos.y + topBarHeight), animColor);
+
+    ImGui::SetCursorScreenPos(ImVec2(pos.x, pos.y));
+    ImGui::InvisibleButton("##drag_menu", ImVec2(menuW - 150, 50));
+    if (ImGui::IsItemActive() && ImGui::IsMouseDragging(0)) {
+        g_Menu.menuPos.x += io.MouseDelta.x;
+        g_Menu.menuPos.y += io.MouseDelta.y;
+    }
+
+    ImGui::SetCursorPos(ImVec2(0, topBarHeight + padding + 20));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    ImGui::BeginChild("ImageArea", ImVec2(imageWidth, imageHeight), true,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoDecoration);
+
+    ImGui::Text("Mansory Cheat");
+    ImGui::Text("Preview Mode");
+    ImGui::Text("Not injected");
+
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
+
+    ImGui::SetCursorPos(ImVec2(0, imageHeight + 2 * padding + topBarHeight + 80));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    ImGui::BeginChild("CategoryArea", ImVec2(imageWidth, menuH - imageHeight - 2 * padding - topBarHeight - 80), true,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoDecoration);
+
+    ImGui::Text("Categories:");
+    ImGui::BulletText("Player");
+    ImGui::BulletText("Weapons");
+    ImGui::BulletText("World");
+    ImGui::BulletText("Visuals");
+    ImGui::BulletText("Settings");
+
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
+
+    ImGui::SetCursorPos(ImVec2(imageWidth + padding, topBarHeight + padding + 20));
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.12f, 0.12f, 0.12f, 1.0f));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    ImGui::BeginChild("TextArea", ImVec2(menuW - imageWidth - padding, menuH - topBarHeight - padding - 20), true,
+                      ImGuiWindowFlags_NoScrollbar);
+
+    ImGui::Text("Menu Preview Active");
+    ImGui::Separator();
+    ImGui::Text("This is a standalone preview.");
+    ImGui::Text("Injection into com.br.top");
+    ImGui::Text("is handled separately.");
+
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
+
+    ImGui::End();
+    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor();
+}
+
 JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeRender(JNIEnv* env, jclass cls) {
     if (glWidth <= 1 || glHeight <= 1) return;
     
@@ -2284,7 +2386,7 @@ JNIEXPORT void JNICALL Java_com_br_reev3_MenuPreviewActivity_nativeRender(JNIEnv
     ImGui::NewFrame();
 
     if (g_Menu.isOpen) {
-        RenderMenu();
+        RenderMenu(glWidth, glHeight, io);
     }
 
     ImGui::Render();
