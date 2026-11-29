@@ -46,7 +46,6 @@ float g_SaveTimer = 0.0f;
 qword libaddr = 0;
 
 char* (*old_SendChatMessage)(char*) = nullptr;
-char* (*SendChatMessage)(char*) = nullptr;
 
 bool g_IconTouchActive = false;
 ImVec2 g_IconTouchStart;

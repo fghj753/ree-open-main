@@ -3,15 +3,15 @@ ree-open-main
 Навигация по репозиторию
 Код
 Проблемы
-Создать Android APK
-Исправлены ошибки сборки: добавлены импорты GL10/EGLConfig, добавлена ​​кнопка btn_preview в макет #15
+Build Android APK
+Remove preview menu entirely, clean up for donor injection #19
 построить
-failed сейчас in 1m 41s
-2s
+failed сейчас in 1m 51s
+1s
 1s
 0s
-14s
-1m 22s
+11s
+1m 33s
 Run chmod +x gradlew
 Downloading https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
 .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
@@ -46,7 +46,9 @@ Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
 > Task :app:extractProguardFiles
+> Task :app:processDebugResources
 > Task :app:configureCMakeDebug[arm64-v8a]
 Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
 License for package CMake 3.22.1 accepted.
@@ -55,6 +57,10 @@ Preparing "Install CMake 3.22.1 v.3.22.1".
 Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
+Note: /home/runner/work/ree-open-main/ree-open-main/app/src/main/java/com/br/reev3/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :app:compileDebugJavaWithJavac
+> Task :app:generateDebugLintVitalReportModel
 > Task :app:buildCMakeDebug[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a'
 C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:4:9: warning: #pragma once in main file [-Wpragma-once-outside-header]
@@ -65,20 +71,22 @@ C/C++:     5 | using namespace std;
 C/C++:       |                 ^
 C/C++: 2 warnings generated.
 C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dholisory_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/curl -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/holisory.dir/main.cpp.o -MF CMakeFiles/holisory.dir/main.cpp.o.d -o CMakeFiles/holisory.dir/main.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/main.cpp
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/main.cpp:49:9: error: redefinition of 'SendChatMessage'
+C/C++:    49 | char* (*SendChatMessage)(char*) = nullptr;
+C/C++:       |         ^
+C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/hook.h:57:9: note: previous definition is here
+C/C++:    57 | char* (*SendChatMessage)(char*) = nullptr;
+C/C++:       |         ^
+C/C++: 1 error generated.
+> Task :app:buildCMakeDebug[arm64-v8a] FAILED
+> Task :app:lintVitalAnalyzeDebug
+22 actionable tasks: 22 executed
 FAILURE: Build failed with an exception.
-C/C++: /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/main.cpp:2287:9: error: use of undeclared identifier 'RenderMenu'
-C/C++:  2287 |         RenderMenu();
 * What went wrong:
 Execution failed for task ':app:buildCMakeDebug[arm64-v8a]'.
 > com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/ree-open-main/ree-open-main/app/.cxx/Debug/3ru2x1e6/arm64-v8a'
-  [1/11] Building CXX object CMakeFiles/holisory.dir/wLibs/iconvlite.cpp.o
-  [2/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_tables.cpp.o
-  [3/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o
-  [4/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_draw.cpp.o
-  [5/11] Building CXX object CMakeFiles/injector.dir/injector.cpp.o
-C/C++:       |         ^
-  [6/11] Linking CXX shared library /home/runner/work/ree-open-main/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libinjector.so
-  [7/11] Building CXX object CMakeFiles/holisory.dir/func/bools.cpp.o
+  [1/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_tables.cpp.o
+  [2/11] Building CXX object CMakeFiles/holisory.dir/func/bools.cpp.o
   /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/func/bools.cpp:4:9: warning: #pragma once in main file [-Wpragma-once-outside-header]
       4 | #pragma once
         |         ^
@@ -86,13 +94,21 @@ C/C++:       |         ^
       5 | using namespace std;
         |                 ^
   2 warnings generated.
+  [3/11] Building CXX object CMakeFiles/holisory.dir/wLibs/iconvlite.cpp.o
+  [4/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/backends/imgui_impl_opengl3.cpp.o
+  [5/11] Building CXX object CMakeFiles/injector.dir/injector.cpp.o
+  [6/11] Linking CXX shared library /home/runner/work/ree-open-main/ree-open-main/app/build/intermediates/cxx/Debug/3ru2x1e6/obj/arm64-v8a/libinjector.so
+  [7/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_draw.cpp.o
   [8/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui.cpp.o
   [9/11] Building CXX object CMakeFiles/holisory.dir/wLibs/ImGui/imgui_widgets.cpp.o
   [10/11] Building CXX object CMakeFiles/holisory.dir/main.cpp.o
   FAILED: CMakeFiles/holisory.dir/main.cpp.o 
   /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dholisory_EXPORTS -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/memory/Dobby -I/home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/wLibs/curl -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -fvisibility=hidden -MD -MT CMakeFiles/holisory.dir/main.cpp.o -MF CMakeFiles/holisory.dir/main.cpp.o.d -o CMakeFiles/holisory.dir/main.cpp.o -c /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/main.cpp
-  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/main.cpp:2287:9: error: use of undeclared identifier 'RenderMenu'
-   2287 |         RenderMenu();
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/main.cpp:49:9: error: redefinition of 'SendChatMessage'
+     49 | char* (*SendChatMessage)(char*) = nullptr;
+        |         ^
+  /home/runner/work/ree-open-main/ree-open-main/app/src/main/cpp/hook.h:57:9: note: previous definition is here
+     57 | char* (*SendChatMessage)(char*) = nullptr;
         |         ^
   1 error generated.
   ninja: build stopped: subcommand failed.
@@ -109,22 +125,18 @@ C/C++:       |         ^
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
-BUILD FAILED in 1m 21s
-C/C++: 1 error generated.
-> Task :app:buildCMakeDebug[arm64-v8a] FAILED
-> Task :app:processDebugManifestForPackage
-18 actionable tasks: 18 executed
+BUILD FAILED in 1m 32s
 Error: Process completed with exit code 1.
 0s
 0s
 Post job cleanup.
-(node:2787) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:2906) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 0s
 Post job cleanup.
 /usr/bin/git version
 git version 2.56.1
-Temporarily overriding HOME='/home/runner/work/_temp/e1d795c5-9beb-46b0-95b7-7a4f40c9bcf3' before making global git config changes
+Temporarily overriding HOME='/home/runner/work/_temp/697b9470-46bf-4855-bbb2-daa4214e3f81' before making global git config changes
 Adding repository directory to the temporary git global config as a safe directory
 /usr/bin/git config --global --add safe.directory /home/runner/work/ree-open-main/ree-open-main
 /usr/bin/git config --local --name-only --get-regexp core\.sshCommand
