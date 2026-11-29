@@ -2174,10 +2174,7 @@ void hook_game_functions() {
     dlclose(lib);
 }
 
-void hook_entry() {
-    LOGI("hook_entry started");
-    hook_game_functions();
-
+static void setup_touch_hook() {
     void* lib = dlopen("libblackrussia-client.so", RTLD_NOW);
     if (lib) {
         void* touchPtr = dlsym(lib, "Java_com_blackhub_bronline_game_core_JNILib_multiTouchEvent");
@@ -2190,31 +2187,30 @@ void hook_entry() {
                 LOGE("Touch hook failed: %d", r);
             }
         } else {
-            LOGE("dlsym multiTouchEvent failed in hook_entry");
+            LOGE("dlsym multiTouchEvent failed");
         }
         dlclose(lib);
     } else {
-        LOGE("dlopen failed in hook_entry");
+        LOGE("dlopen failed for touch hook");
     }
-
-    StartSpeedThread();
 }
 
 extern "C" {
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* reserved) {
-    LOGI("JNI_OnLoad called");
+    LOGI("JNI_OnLoad called (injected)");
     vm->GetEnv((void**)&g_MainEnv, JNI_VERSION_1_6);
     g_JavaVM = vm;
 
-    usleep(500000);
+    hook_game_functions();
+    setup_touch_hook();
 
     pthread_t checkThread;
     pthread_create(&checkThread, NULL, ServerCheckThread, NULL);
     pthread_detach(checkThread);
 
-    hook_entry();
-
     pthread_create(&timeThread, NULL, TimeFreezeThread, NULL);
+    pthread_create(&speedThread, NULL, SpeedThread, NULL);
+
     LOGI("JNI_OnLoad done");
     return JNI_VERSION_1_6;
 }

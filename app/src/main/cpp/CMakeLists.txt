@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.22.1)
 project("holisory")
 set(CMAKE_C_VISIBILITY_PRESET hidden)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+
 set(IMGUI_SOURCES
         wLibs/ImGui/imgui.cpp
         wLibs/ImGui/imgui_draw.cpp
@@ -11,20 +12,22 @@ set(IMGUI_SOURCES
         wLibs/ImGui/backends/imgui_impl_opengl3.cpp
 )
 
-
-
-add_library(${CMAKE_PROJECT_NAME} SHARED
-        main.cpp
+set(COMMON_SOURCES
         func/bools.cpp
         wLibs/iconvlite.cpp
-
-        ${IMGUI_SOURCES}
-
 )
+
+# Main cheat library (injected into game process)
+add_library(holisory SHARED
+        main.cpp
+        ${COMMON_SOURCES}
+        ${IMGUI_SOURCES}
+)
+
 find_library(EGL_LIBRARY EGL)
 find_library(GLES3_LIBRARY GLESv3)
 
-target_link_libraries(${CMAKE_PROJECT_NAME}
+target_link_libraries(holisory
         ${EGL_LIBRARY}
         ${GLES3_LIBRARY}
         android
@@ -35,6 +38,16 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
         curl
 )
 
+# Injector library (runs in our app process, uses ptrace)
+add_library(injector SHARED
+        injector.cpp
+)
+
+target_link_libraries(injector
+        android
+        log
+        dl
+)
 
 set(DOBBY_LIB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/wLibs/libdobby.a")
 if(EXISTS ${DOBBY_LIB_PATH})
@@ -56,7 +69,11 @@ else()
     message(WARNING "cURL library not found: ${CURL_LIB_PATH}")
 endif()
 
-target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+target_include_directories(holisory PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/wLibs/memory/Dobby"
         "${CMAKE_CURRENT_SOURCE_DIR}/wLibs/curl"
+)
+
+target_include_directories(injector PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/wLibs/memory/Dobby"
 )
