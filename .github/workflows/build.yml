@@ -24,9 +24,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-35
+          packages: "platform-tools,platforms;android-35"
           accept-android-sdk-licenses: true
 
       - name: Build APK
