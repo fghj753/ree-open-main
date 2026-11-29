@@ -68,7 +68,9 @@ public class OverlayService extends Service {
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                    | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                    | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
             PixelFormat.TRANSLUCENT
         );
         params.gravity = Gravity.START | Gravity.TOP;
@@ -107,12 +109,18 @@ public class OverlayService extends Service {
 
     private void onFloatingButtonClick() {
         Log.i(TAG, "Floating button clicked - menu toggle");
+        writeToggleFile("/data/local/tmp/mansory_toggle");
+        writeToggleFile("/sdcard/mansory_toggle");
+    }
+
+    private void writeToggleFile(String path) {
         try {
-            java.io.FileWriter fw = new java.io.FileWriter("/data/local/tmp/mansory_toggle");
+            java.io.FileWriter fw = new java.io.FileWriter(path);
             fw.write("1");
             fw.close();
+            Log.i(TAG, "Wrote toggle to " + path);
         } catch (Exception e) {
-            Log.e(TAG, "Failed to write toggle file", e);
+            Log.e(TAG, "Failed to write toggle file: " + path, e);
         }
     }
 

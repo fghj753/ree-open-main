@@ -50,11 +50,12 @@ ImVec2 g_IconTouchStart;
 ImVec2 g_IconPosStart;
 
 static bool g_MenuToggleRequested = false;
-static long g_LastToggleCheck = 0;
+static long long g_LastToggleCheck = 0;
 
 static void CheckMenuToggle() {
-    long now = time(nullptr);
-    if (now - g_LastToggleCheck < 1) return;
+    long long now = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+    if (now - g_LastToggleCheck < 200) return;
     g_LastToggleCheck = now;
 
     std::ifstream f("/data/local/tmp/mansory_toggle");
@@ -65,6 +66,18 @@ static void CheckMenuToggle() {
             g_Menu.isOpen = !g_Menu.isOpen;
             LOGI("Menu toggled via file: %s", g_Menu.isOpen ? "open" : "closed");
             std::ofstream out("/data/local/tmp/mansory_toggle");
+            out << "0";
+        }
+    }
+    
+    std::ifstream f2("/sdcard/mansory_toggle");
+    if (f2.good()) {
+        int val = 0;
+        f2 >> val;
+        if (val == 1) {
+            g_Menu.isOpen = !g_Menu.isOpen;
+            LOGI("Menu toggled via sdcard: %s", g_Menu.isOpen ? "open" : "closed");
+            std::ofstream out("/sdcard/mansory_toggle");
             out << "0";
         }
     }
