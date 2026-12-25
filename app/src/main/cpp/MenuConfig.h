@@ -37,8 +37,8 @@ struct ThemeColors {
 };
 
 // Пути для изображений
-#define REE_CONFIG_DIR "/data/user/0/com.br.top/files/"
-#define REE_ICON_PATH REE_CONFIG_DIR "ree_icon.png"
+#define REE_CONFIG_DIR "/data/user/0/com.storm.russia/files/"
+#define REE_ICON_PATH REE_CONFIG_DIR "icon.png"
 #define REE_BG_PATH REE_CONFIG_DIR "ree_background.png"
 #define REE_CONFIG_PATH REE_CONFIG_DIR "ree_config.cfg"
 
